@@ -16,7 +16,7 @@ arxiv: https://arxiv.org/abs/2509.23155
 code: https://github.com/rabeya-akter/LaGEA
 thumb: images/papers/lagea/thumb.webp
 image: images/papers/lagea/thumb.webp
-summary: "LAGEA turns structured vision-language-model reflections on a robot's own failures into temporally grounded, progress-based shaping rewards. It localizes the decisive moments of an episode, aligns feedback with visual states, and fades the guidance as the policy improves, outperforming FuRL on Meta-World MT10 and Fetch."
+summary: "LAGEA turns vision-language feedback on robot failures into rewards that improve manipulation success and speed up learning."
 tldr: "A similarity score summarizes the outcome, not the cause. LAGEA asks a VLM to diagnose why an episode failed using a fixed error schema, anchors that diagnosis to the key frames where it happened, and turns it into a shaping reward that fades as the robot gets competent."
 stats:
   - value: "80.0%"
@@ -51,7 +51,7 @@ bibtex: |
 
 <h3>What a reflection looks like</h3>
 <p>After every episode the VLM must answer in a fixed JSON schema with one primary error code from a small taxonomy, a one-sentence explanation, the key frames, a suggested fix and a confidence.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Example robot failure reflections">
 <table>
   <thead><tr><th>Error code</th><th style="text-align:left">Meaning</th></tr></thead>
   <tbody>
@@ -115,7 +115,7 @@ bibtex: |
 <p class="kicker">Success rate (%) · higher is better</p>
 
 <h3>Meta-World MT10, fixed goals</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Meta-World MT10 fixed-goal results">
 <table>
   <thead><tr><th>Task</th><th>SAC</th><th>LIV</th><th>LIV-Proj</th><th>Relay</th><th>FuRL w/o goal img</th><th>FuRL</th><th>LAGEA</th></tr></thead>
   <tbody>
@@ -136,7 +136,7 @@ bibtex: |
 <p class="table-caption">Average over five seeds.</p>
 
 <h3>Meta-World MT10, random goals</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Meta-World MT10 random-goal results">
 <table>
   <thead><tr><th>Task</th><th>SAC</th><th>Relay</th><th>FuRL</th><th>LAGEA</th></tr></thead>
   <tbody>
@@ -161,7 +161,7 @@ bibtex: |
   <div class="figure__frame"><img src="{{ site.baseurl }}/images/papers/lagea/fetch.webp" alt="The four Fetch tasks: Reach, Push, PickAndPlace and Slide" loading="lazy"></div>
   <figcaption><b>Fetch benchmark.</b> A 7-DoF arm on Reach, Push, PickAndPlace and Slide.</figcaption>
 </figure>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Fetch benchmark results">
 <table>
   <thead><tr><th>Task</th><th>SAC</th><th>Relay</th><th>FuRL</th><th>LAGEA</th></tr></thead>
   <tbody>
@@ -196,32 +196,32 @@ bibtex: |
   </figure>
 </div>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="LAGEA ablation results">
 <table>
   <thead><tr><th>Variant</th><th>Success (%)</th></tr></thead>
   <tbody>
     <tr class="group"><td colspan="2">Feedback format (6 tasks)</td></tr>
-    <tr><td><td>Free-form text</td><td>78.89</td></tr>
-    <tr class="ours"><td><td>Schema-constrained JSON</td><td>98.89</td></tr>
+    <tr><td>Free-form text</td><td>78.89</td></tr>
+    <tr class="ours"><td>Schema-constrained JSON</td><td>98.89</td></tr>
     <tr class="group"><td colspan="2">Key-frame selection</td></tr>
-    <tr><td><td>Random frames</td><td>68.0</td></tr>
-    <tr><td><td>Uniform frames</td><td>67.3</td></tr>
-    <tr class="ours"><td><td>LAGEA key frames</td><td>80.0</td></tr>
+    <tr><td>Random frames</td><td>68.0</td></tr>
+    <tr><td>Uniform frames</td><td>67.3</td></tr>
+    <tr class="ours"><td>LAGEA key frames</td><td>80.0</td></tr>
     <tr class="group"><td colspan="2">VLM for reflection</td></tr>
-    <tr><td><td>SmolVLM2</td><td>56.0</td></tr>
-    <tr><td><td>OpenQwen2VL</td><td>66.7</td></tr>
-    <tr><td><td>InternVL2</td><td>68.0</td></tr>
-    <tr class="ours"><td><td>Qwen2.5-VL-3B</td><td>80.0</td></tr>
+    <tr><td>SmolVLM2</td><td>56.0</td></tr>
+    <tr><td>OpenQwen2VL</td><td>66.7</td></tr>
+    <tr><td>InternVL2</td><td>68.0</td></tr>
+    <tr class="ours"><td>Qwen2.5-VL-3B</td><td>80.0</td></tr>
     <tr class="group"><td colspan="2">Text encoder for feedback</td></tr>
-    <tr><td><td>MPNet</td><td>70.7</td></tr>
-    <tr><td><td>BGE</td><td>71.3</td></tr>
-    <tr><td><td>LIV</td><td>72.7</td></tr>
-    <tr class="ours"><td><td>GPT-2</td><td>80.0</td></tr>
+    <tr><td>MPNet</td><td>70.7</td></tr>
+    <tr><td>BGE</td><td>71.3</td></tr>
+    <tr><td>LIV</td><td>72.7</td></tr>
+    <tr class="ours"><td>GPT-2</td><td>80.0</td></tr>
     <tr class="group"><td colspan="2">Camera viewpoint (zero-shot)</td></tr>
-    <tr class="ours"><td><td>Training view</td><td>80.0</td></tr>
-    <tr><td><td>Directly overhead</td><td>79.3</td></tr>
-    <tr><td><td>Front-left diagonal</td><td>77.3</td></tr>
-    <tr><td><td>Behind-left diagonal</td><td>79.3</td></tr>
+    <tr class="ours"><td>Training view</td><td>80.0</td></tr>
+    <tr><td>Directly overhead</td><td>79.3</td></tr>
+    <tr><td>Front-left diagonal</td><td>77.3</td></tr>
+    <tr><td>Behind-left diagonal</td><td>79.3</td></tr>
   </tbody>
 </table>
 </div>

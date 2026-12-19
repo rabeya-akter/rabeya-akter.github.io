@@ -1,29 +1,30 @@
 {% assign p = include.pub %}
 {% assign page_url = p.url | prepend: site.baseurl %}
-<article class="pub{% if p.featured %} pub--featured{% endif %}"{% if p.anchor %} id="{{ p.anchor }}"{% endif %}>
+<article class="pub"{% if p.anchor %} id="{{ p.anchor }}"{% endif %}>
   {% if p.url %}
-    <a class="pub__media" href="{{ page_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-      <img src="{{ site.baseurl }}/{{ p.thumb }}" alt="" loading="lazy" decoding="async">
-    </a>
+  <a class="pub__media" href="{{ page_url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <img src="{{ site.baseurl }}/{{ p.thumb }}" alt="" loading="lazy" decoding="async">
+  </a>
   {% else %}
-    <div class="pub__media">
-      <img src="{{ site.baseurl }}/{{ p.thumb }}" alt="Figure for {{ p.title | strip_html | escape }}" loading="lazy" decoding="async">
-    </div>
+  <div class="pub__media">
+    <img src="{{ site.baseurl }}/{{ p.thumb }}" alt="" loading="lazy" decoding="async">
+  </div>
   {% endif %}
   <div>
     <div class="pub__meta">
-      <span class="badge{% if p.badge_style %} badge--{{ p.badge_style }}{% endif %}">{{ p.venue_short }}</span>
+      <span class="pub__venue{% if p.badge_style == 'accent' %} pub__venue--accent{% endif %}">{{ p.venue_short }}{% if p.venue_secondary %}; {{ p.venue_secondary }}{% endif %}</span>
       {% if p.status %}<span class="badge badge--outline">{{ p.status }}</span>{% endif %}
     </div>
     <h3 class="pub__title">{% if p.url %}<a href="{{ page_url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
     <p class="pub__authors">{{ p.authors }}</p>
     <div class="pub__summary"><p>{{ p.summary }}</p></div>
-    <div class="btn-row">
-      {% if p.url %}<a class="btn btn--primary" href="{{ page_url }}" target="_blank" rel="noopener">{% include icon.html name='page' %}Project page</a>{% endif %}
+    <div class="pub__links">
+      {% if p.url %}<a href="{{ page_url }}" target="_blank" rel="noopener">Project page <span aria-hidden="true">&#8599;</span></a>{% endif %}
       {% assign paper_link = p.paper | default: p.arxiv %}
-      {% if paper_link %}<a class="btn" href="{{ paper_link }}" target="_blank" rel="noopener">{% include icon.html name='paper' %}Paper</a>{% endif %}
-      {% if p.code %}<a class="btn" href="{{ p.code }}" target="_blank" rel="noopener">{% include icon.html name='code' %}Code</a>{% endif %}
-      {% if p.coming_soon %}<span class="btn btn--muted">{% include icon.html name='paper' %}{{ p.coming_soon }}</span>{% endif %}
+      {% if paper_link %}<a href="{{ paper_link }}" target="_blank" rel="noopener">Paper <span aria-hidden="true">&#8599;</span></a>{% endif %}
+      {% if p.extended_abstract %}<a href="{{ p.extended_abstract }}" target="_blank" rel="noopener">Extended abstract <span aria-hidden="true">&#8599;</span></a>{% endif %}
+      {% if p.code %}<a href="{{ p.code }}" target="_blank" rel="noopener">Code <span aria-hidden="true">&#8599;</span></a>{% endif %}
+      {% if p.coming_soon %}<span class="pub__pending">{{ p.coming_soon }}</span>{% endif %}
     </div>
   </div>
 </article>

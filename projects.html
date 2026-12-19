@@ -1,0 +1,17 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<div class="container">
+  <section class="section" id="projects" aria-labelledby="proj-heading">
+    <div class="section__head">
+      <h1 class="section__title" id="proj-heading">Selected Projects</h1>
+    </div>
+    <div class="proj-grid">
+      {% for post in site.posts %}{% if post.categories contains 'course-project' %}
+        {% include project-card.html project=post kicker='Course project' %}
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+</div>

@@ -8,6 +8,8 @@ date: 2025-02-14
 categories: research-completed
 venue: "PLOS ONE 20(2): e0316298, 2025 · Accepted at the WiML Workshop, NeurIPS 2025"
 venue_short: "PLOS ONE 2025"
+venue_secondary: "WiML Workshop, NeurIPS 2025"
+extended_abstract: https://neurips.cc/virtual/2025/loc/san-diego/133759
 badge_style: accent
 topics: ["Sign Language", "Graph Networks", "Transformers"]
 authors: 'Safaeid Hossain Arib, <span class="me">Rabeya Akter</span>, Sejuti Rahman, Shafin Rahman'
@@ -17,7 +19,7 @@ paper: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0316298
 code: https://github.com/rabeya-akter/SignLanguageTranslation
 thumb: images/papers/signformer-gcn/thumb.webp
 image: images/papers/signformer-gcn/thumb.webp
-summary: "SignFormer-GCN jointly encodes RGB video with a transformer and skeletal keypoints with an STGCN-LSTM, capturing both broad context and fine-grained body motion. It delivers competitive gloss-free translation on German, American, and Bangla sign language benchmarks with only 9.43M parameters."
+summary: "SignFormer-GCN combines video and skeletal motion for competitive gloss-free translation of Bangla, American, and German Sign Languages with 9.43 million parameters."
 tldr: "Transformers over RGB capture context but miss the skeleton's graph structure. SignFormer-GCN adds a spatio-temporal graph stream over keypoints, so the model sees both what the scene looks like and how the body moves."
 stats:
   - value: "19.75"
@@ -64,7 +66,7 @@ bibtex: |
 <p>The whole model has 9.43M parameters and trains in about 2.5 minutes per epoch on a single RTX 3090.</p>
 
 <h2>Datasets</h2>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Sign language datasets">
 <table>
   <thead><tr><th>Dataset</th><th>Language</th><th>Signers</th><th>Hours (train)</th><th>Vocabulary (train)</th><th>Domain</th></tr></thead>
   <tbody>
@@ -79,7 +81,7 @@ bibtex: |
 <p class="kicker">Gloss-free translation · BLEU · higher is better</p>
 
 <h3>RWTH-PHOENIX-2014T (German)</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="German translation results">
 <table>
   <thead><tr><th>Method</th><th>BLEU-1</th><th>BLEU-2</th><th>BLEU-3</th><th>BLEU-4</th></tr></thead>
   <tbody>
@@ -99,7 +101,7 @@ bibtex: |
 <p class="table-caption">SignFormer-GCN is competitive with the much larger GFSLT-VLP at about one-twelfth of the parameters, and ahead of every other gloss-free method.</p>
 
 <h3>How2Sign (American)</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="American translation results">
 <table>
   <thead><tr><th>Method</th><th>Val rBLEU</th><th>Val BLEU-1</th><th>Val BLEU-4</th><th>Test rBLEU</th><th>Test BLEU-1</th><th>Test BLEU-4</th></tr></thead>
   <tbody>
@@ -111,7 +113,7 @@ bibtex: |
 </div>
 
 <h3>BornilDB v1.0 (Bangla)</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bangla translation results">
 <table>
   <thead><tr><th>Split</th><th>BLEU-1</th><th>BLEU-2</th><th>BLEU-3</th><th>BLEU-4</th></tr></thead>
   <tbody>
@@ -123,7 +125,7 @@ bibtex: |
 <p class="table-caption">BornilDB v1.0 is a new, low-resource Bangla benchmark with only three signers, which makes it far harder than the other two datasets.</p>
 
 <h3>Example translations</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Example translations">
 <table>
   <thead><tr><th>Dataset</th><th style="text-align:left">Reference</th><th style="text-align:left">Prediction</th></tr></thead>
   <tbody>
@@ -139,24 +141,24 @@ bibtex: |
 
 <h2>What matters</h2>
 <p class="kicker">Ablations on RWTH-PHOENIX-2014T · test BLEU-4</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="SignFormer-GCN ablation results">
 <table>
   <thead><tr><th>Variant</th><th>BLEU-4</th></tr></thead>
   <tbody>
     <tr class="group"><td colspan="2">Skeleton stream</td></tr>
-    <tr><td><td>Without STGCN-LSTM</td><td>18.80</td></tr>
-    <tr class="ours"><td><td>With STGCN-LSTM</td><td>19.75</td></tr>
+    <tr><td>Without STGCN-LSTM</td><td>18.80</td></tr>
+    <tr class="ours"><td>With STGCN-LSTM</td><td>19.75</td></tr>
     <tr class="group"><td colspan="2">STGCN layers</td></tr>
-    <tr><td><td>1 / 2</td><td>18.87 / 19.26</td></tr>
-    <tr class="ours"><td><td>3</td><td>19.75</td></tr>
-    <tr><td><td>4 / 5</td><td>19.06 / 19.16</td></tr>
+    <tr><td>1 / 2</td><td>18.87 / 19.26</td></tr>
+    <tr class="ours"><td>3</td><td>19.75</td></tr>
+    <tr><td>4 / 5</td><td>19.06 / 19.16</td></tr>
     <tr class="group"><td colspan="2">Encoder–decoder layers</td></tr>
-    <tr><td><td>2–2</td><td>18.27</td></tr>
-    <tr><td><td>3–3</td><td>19.10</td></tr>
-    <tr class="ours"><td><td>6–3</td><td>19.75</td></tr>
+    <tr><td>2–2</td><td>18.27</td></tr>
+    <tr><td>3–3</td><td>19.10</td></tr>
+    <tr class="ours"><td>6–3</td><td>19.75</td></tr>
     <tr class="group"><td colspan="2">LSTM layers</td></tr>
-    <tr class="ours"><td><td>1</td><td>19.75</td></tr>
-    <tr><td><td>2 / 3</td><td>19.31 / 18.89</td></tr>
+    <tr class="ours"><td>1</td><td>19.75</td></tr>
+    <tr><td>2 / 3</td><td>19.31 / 18.89</td></tr>
   </tbody>
 </table>
 </div>

@@ -6,6 +6,7 @@ title: "Classical Machine Learning Approach for Human Activity Recognition Using
 short_title: "Activity recognition from location data"
 date: 2021-09-24
 categories: research-completed
+full_list_only: true
 venue: "UbiComp/ISWC '21 Adjunct: Adjunct Proceedings of the 2021 ACM International Joint Conference on Pervasive and Ubiquitous Computing and the 2021 ACM International Symposium on Wearable Computers"
 venue_short: "UbiComp/ISWC 2021"
 topics: ["Activity Recognition", "Ubiquitous Computing"]
@@ -14,7 +15,7 @@ paper: https://dl.acm.org/doi/10.1145/3460418.3479376
 code: https://github.com/rabeya-akter/Sussex-Huawei-Locomotion-Challenge-2021
 thumb: images/papers/shl/pipeline.webp
 image: images/papers/shl/pipeline.webp
-summary: "Our entry to the Sussex-Huawei Locomotion Challenge 2021 recognizes eight locomotion and transportation activities from smartphone location data using statistical features and a random forest, reaching 78.14% validation accuracy and a 78.28% weighted F1 score."
+summary: "A random forest recognizes eight activities from smartphone location data, achieving 78.14% validation accuracy in the Sussex-Huawei Locomotion Challenge."
 tldr: "Can a phone tell whether you are walking, cycling, or on a train from location data alone? A carefully engineered classical pipeline gets close to 80%."
 stats:
   - value: "78.14%"
@@ -64,7 +65,7 @@ bibtex: |
 
 <h2>Results</h2>
 <p class="kicker">Validation accuracy by modality</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Activity recognition results">
 <table>
   <thead><tr><th>Modality</th><th>Accuracy</th></tr></thead>
   <tbody>

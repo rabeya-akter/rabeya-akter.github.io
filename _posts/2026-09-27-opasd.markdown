@@ -6,9 +6,9 @@ featured: true
 title: "Teach Yourself Where to Look: On-Policy Attention Self-Distillation for Reasoning"
 short_title: "OPASD"
 categories: research-completed
-venue: "arXiv preprint arXiv:2609.33200, 2026"
-venue_short: "arXiv 2026"
-status: "New"
+venue: "Accepted at the International Conference on Learning Representations (ICLR 2027)"
+venue_short: "ICLR 2027"
+badge_style: accent
 topics: ["LLM Reasoning", "Post-Training", "Distillation"]
 authors: 'Safaeid Hossain Arib, <span class="me">Rabeya Akter</span>, Ismam Nur Swapnil, Md. Faiyaz Abdullah Sayeedi, Tasnim Mohiuddin, Md Mofijul Islam'
 authors_full: 'Safaeid Hossain Arib<sup>1</sup>, <span class="me">Rabeya Akter</span><sup>2</sup>, Ismam Nur Swapnil<sup>1</sup>, Md. Faiyaz Abdullah Sayeedi<sup>3</sup>, Tasnim Mohiuddin<sup>4,*</sup>, Md Mofijul Islam<sup>5,*,‡</sup>'
@@ -17,7 +17,7 @@ notes: '* Equal supervision &nbsp;·&nbsp; ‡ Work done outside role at Amazon'
 arxiv: https://arxiv.org/abs/2609.33200
 thumb: images/papers/opasd/thumb.webp
 image: images/papers/opasd/thumb.webp
-summary: "On-policy self-distillation tells a student what to predict, but not where to look. OPASD adds solution-conditioned attention distillation, projecting a privileged teacher's attention onto student-visible context. It beats token-only OPSD by 4.98–8.40 points across three Qwen3 sizes while cutting rollout tokens by 73.9%."
+summary: "OPASD distills teacher attention to improve math reasoning accuracy by 4.98 to 8.40 percentage points while using 73.9% fewer rollout tokens."
 tldr: "A privileged teacher that has seen the verified solution knows not only what token comes next but also which earlier steps matter. OPASD distills that attention too, after projecting it onto the context the student can actually see, and gets more accurate, shorter, and cheaper reasoning."
 stats:
   - value: "+8.40"
@@ -91,7 +91,7 @@ bibtex: |
 <p class="kicker">Avg@12 accuracy (%) · higher is better</p>
 <p>OPASD is the best method at every model size and beats OPSD on every benchmark. Token-only OPSD is fragile at this scale. On Qwen3-4B it falls <em>below</em> the base model, while OPASD improves on it by 8.40 points.</p>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Mathematical reasoning benchmark results">
 <table>
   <thead><tr><th>Method</th><th>AIME24</th><th>AIME25</th><th>AIME26</th><th>HMMT25</th><th>Average</th></tr></thead>
   <tbody>
@@ -145,30 +145,30 @@ bibtex: |
 <h2>What matters</h2>
 <p class="kicker">Ablations on Qwen3-1.7B · average Avg@12</p>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="OPASD ablation results">
 <table>
   <thead><tr><th>Variant</th><th>Average</th></tr></thead>
   <tbody>
     <tr class="group"><td colspan="2">Training objective</td></tr>
-    <tr><td><td>Token only (OPSD)</td><td>29.04</td></tr>
-    <tr><td><td>Attention only</td><td>30.97</td></tr>
-    <tr class="ours"><td><td>Token + attention (OPASD)</td><td>34.02</td></tr>
+    <tr><td>Token only (OPSD)</td><td>29.04</td></tr>
+    <tr><td>Attention only</td><td>30.97</td></tr>
+    <tr class="ours"><td>Token + attention (OPASD)</td><td>34.02</td></tr>
     <tr class="group"><td colspan="2">Handling teacher-only attention</td></tr>
-    <tr><td><td>Redistribute to shared prompt positions</td><td>31.39</td></tr>
-    <tr><td><td>Shuffled redistribution</td><td>32.15</td></tr>
-    <tr class="ours"><td><td>Student-support projection</td><td>34.02</td></tr>
+    <tr><td>Redistribute to shared prompt positions</td><td>31.39</td></tr>
+    <tr><td>Shuffled redistribution</td><td>32.15</td></tr>
+    <tr class="ours"><td>Student-support projection</td><td>34.02</td></tr>
     <tr class="group"><td colspan="2">Attention divergence</td></tr>
-    <tr><td><td>Forward KL</td><td>31.73</td></tr>
-    <tr><td><td>Reverse KL</td><td>32.36</td></tr>
-    <tr class="ours"><td><td>Jensen–Shannon</td><td>32.85</td></tr>
+    <tr><td>Forward KL</td><td>31.73</td></tr>
+    <tr><td>Reverse KL</td><td>32.36</td></tr>
+    <tr class="ours"><td>Jensen–Shannon</td><td>32.85</td></tr>
     <tr class="group"><td colspan="2">Attention loss weight \(\lambda_{\mathrm{attn}}\)</td></tr>
-    <tr class="ours"><td><td>0.5</td><td>34.02</td></tr>
-    <tr><td><td>1.0</td><td>32.85</td></tr>
-    <tr><td><td>2.0</td><td>31.82</td></tr>
+    <tr class="ours"><td>0.5</td><td>34.02</td></tr>
+    <tr><td>1.0</td><td>32.85</td></tr>
+    <tr><td>2.0</td><td>31.82</td></tr>
     <tr class="group"><td colspan="2">Layers distilled</td></tr>
-    <tr class="ours"><td><td>Final layer only</td><td>34.02</td></tr>
-    <tr><td><td>Final two layers</td><td>32.54</td></tr>
-    <tr><td><td>Final three layers</td><td>31.04</td></tr>
+    <tr class="ours"><td>Final layer only</td><td>34.02</td></tr>
+    <tr><td>Final two layers</td><td>32.54</td></tr>
+    <tr><td>Final three layers</td><td>31.04</td></tr>
   </tbody>
 </table>
 </div>

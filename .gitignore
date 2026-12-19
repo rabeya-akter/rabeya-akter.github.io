@@ -9,3 +9,6 @@ Gemfile.lock
 node_modules
 package.json
 favicon.ico
+
+# Draft application documents: keep out of the public repo
+cv/SoP*

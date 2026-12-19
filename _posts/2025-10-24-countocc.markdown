@@ -1,14 +1,13 @@
 ---
 layout: publication
 permalink: /projects/countocc/
-order: 5
-title: "Counting Through Occlusion: Framework for Open World Amodal Counting"
+order: 2
+title: "Beyond Visible Evidence: Open-World Amodal Counting Under Spatial Occlusion"
 short_title: "CountOCC"
 categories: research-completed
-venue: "Accepted at WACV 2026"
-venue_short: "WACV 2026"
+venue: "WACV 2027"
+venue_short: "WACV 2027"
 badge_style: accent
-status: "Accepted"
 topics: ["Computer Vision", "Amodal Counting", "Multimodal"]
 authors: 'Safaeid Hossain Arib, <span class="me">Rabeya Akter</span>, Abdul Monaf Chowdhury, Md Jubair Ahmed Sourov, Md Mehedi Hasan'
 authors_full: 'Safaeid Hossain Arib<sup>1</sup>, <span class="me">Rabeya Akter</span><sup>1</sup>, Abdul Monaf Chowdhury<sup>1</sup>, Md Jubair Ahmed Sourov<sup>1</sup>, Md Mehedi Hasan<sup>1</sup>'
@@ -17,7 +16,7 @@ arxiv: https://arxiv.org/abs/2511.12702
 code: https://github.com/rabeya-akter/CountOCC
 thumb: images/papers/countocc/thumb.webp
 image: images/papers/countocc/thumb.webp
-summary: "State-of-the-art counters only count what they can see. CountOCC reconstructs the features of hidden objects from visible context and text/exemplar priors, and enforces attention consistency between occluded and unoccluded views. It sets a new state of the art on our occlusion benchmarks FSC-147-OCC and CARPK-OCC, and on CAPTURe-Real."
+summary: "CountOCC reconstructs features of hidden objects and aligns attention across occluded and unoccluded views, reducing counting error across benchmarks."
 tldr: "Under occlusion, a backbone encodes the occluder, not the objects behind it. CountOCC rebuilds features at occluded locations from visible fragments plus text and exemplar priors, and trains the occluded view to attend like the clean view."
 stats:
   - value: "−20.8%"
@@ -33,7 +32,7 @@ teaser_class: narrow
 teaser_caption: "<b>Amodal counting.</b> With two of twelve donuts hidden, prior methods count only the visible ten. CountOCC also predicts the two occluded instances."
 bibtex: |
   @article{arib2025countocc,
-    title   = {Counting Through Occlusion: Framework for Open World Amodal Counting},
+    title   = {Beyond Visible Evidence: Open-World Amodal Counting Under Spatial Occlusion},
     author  = {Arib, Safaeid Hossain and Akter, Rabeya and Chowdhury, Abdul Monaf and
                Sourov, Md Jubair Ahmed and Hasan, Md Mehedi},
     journal = {arXiv preprint arXiv:2511.12702},
@@ -91,7 +90,7 @@ bibtex: |
 <p class="kicker">MAE / RMSE · lower is better</p>
 
 <h3>FSC-147-OCC</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="FSC-147-OCC results">
 <table>
   <thead><tr><th>Method</th><th>Prompt</th><th>Val MAE</th><th>Val RMSE</th><th>Test MAE</th><th>Test RMSE</th></tr></thead>
   <tbody>
@@ -107,7 +106,7 @@ bibtex: |
 
 <h3>Where the gain comes from</h3>
 <p>Splitting the error into visible and occluded regions shows CountOCC keeps visible-region accuracy about the same while cutting occluded-region error by roughly a factor of three. The model is reasoning about what is hidden, not just exploiting the occluder's appearance.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Counting error by region">
 <table>
   <thead><tr><th>Method</th><th>Val visible MAE</th><th>Val occluded MAE</th><th>Test visible MAE</th><th>Test occluded MAE</th></tr></thead>
   <tbody>
@@ -118,7 +117,7 @@ bibtex: |
 </div>
 
 <h3>Generalization</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Generalization results">
 <table>
   <thead><tr><th>Benchmark</th><th>CountGD MAE</th><th>CountOCC MAE</th><th>CountGD RMSE</th><th>CountOCC RMSE</th></tr></thead>
   <tbody>
@@ -142,7 +141,7 @@ bibtex: |
 
 <h2>What matters</h2>
 <p class="kicker">Ablations on FSC-147-OCC</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="CountOCC ablation results">
 <table>
   <thead><tr><th>Variant</th><th>Val MAE</th><th>Val RMSE</th><th>Test MAE</th><th>Test RMSE</th></tr></thead>
   <tbody>

@@ -5,6 +5,7 @@ order: 7
 title: "Bornil: An Open-Source Sign Language Data Crowdsourcing Platform for AI Enabled Dialect-Agnostic Communication"
 short_title: "Bornil"
 categories: research-completed
+full_list_only: true
 venue: "arXiv preprint arXiv:2308.15402, 2023"
 venue_short: "arXiv 2023"
 topics: ["Datasets", "Sign Language", "Crowdsourcing"]
@@ -12,7 +13,7 @@ authors: 'Shahriar Elahi Dhruvo, Mohammad Akhlaqur Rahman, Manash Kumar Mandal, 
 arxiv: https://arxiv.org/abs/2308.15402
 thumb: images/papers/bornil/thumb.webp
 image: images/papers/bornil/thumb.webp
-summary: "Bornil is an open-source platform for recording, annotating, and validating multilingual sign language data. It was used to build BornilDB v1.0, the largest Bangladeshi Sign Language dataset (73 hours, 21,000+ samples), with recognition benchmarks for this low-resource setting."
+summary: "Bornil crowdsources and validates sign language data. The platform was used to build BornilDB, with 73 hours of Bangladeshi Sign Language recordings."
 tldr: "Sign language AI is bottlenecked by data. Bornil lets signers record, annotators label at sentence and gloss level, and validators check quality, all in one crowdsourcing platform."
 stats:
   - value: "73 h"
@@ -70,7 +71,7 @@ bibtex: |
 <h2>Benchmark</h2>
 <p class="kicker">BornilDB test set · BLEU</p>
 <p>A deep-learning model trained on the collected data gives a first benchmark. As expected for a new, low-resource language, scores are highest on short sentences and fall as sentences get longer.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="BornilDB recognition benchmarks">
 <table>
   <thead><tr><th>Sentence length</th><th>Samples</th><th>BLEU-1</th><th>BLEU-2</th><th>BLEU-3</th><th>BLEU-4</th></tr></thead>
   <tbody>

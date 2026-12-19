@@ -17,7 +17,7 @@ arxiv: https://arxiv.org/abs/2508.04251
 code: https://github.com/rabeya-akter/T3Time
 thumb: images/papers/t3time/thumb.webp
 image: images/papers/t3time/thumb.webp
-summary: "T3Time reads a time series three ways (temporal, spectral, and through an LLM prompt), gates temporal versus spectral features by forecast horizon, and fuses modalities with adaptively weighted cross-modal attention heads. It sets the best MSE on 7 of 8 long-term benchmarks and stays strong with only 5–10% of the training data."
+summary: "T3Time combines temporal, spectral, and language features to forecast time series, achieving the lowest mean squared error on seven of eight long-term benchmarks."
 tldr: "Short-horizon forecasts need local detail; long-horizon forecasts need periodic structure. T3Time adds a frequency branch to time-and-language models, lets a horizon-aware gate decide how to mix them, and aligns everything with multiple adaptively weighted cross-modal heads."
 stats:
   - value: "7 / 8"
@@ -87,7 +87,7 @@ bibtex: |
 <p>Following TimeCMA, inputs are 96 steps and horizons are {96, 192, 336, 720} (36 steps and {24, 36, 48, 60} for ILI), averaged over three seeds.</p>
 
 <h3>MSE</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Mean squared error">
 <table>
   <thead><tr><th>Dataset</th><th>T3Time</th><th>TimeCMA</th><th>Time-LLM</th><th>UniTime</th><th>TimesNet</th><th>DLinear</th><th>iTransformer</th><th>PatchTST</th><th>OFA</th></tr></thead>
   <tbody>
@@ -104,7 +104,7 @@ bibtex: |
 </div>
 
 <h3>MAE</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Mean absolute error">
 <table>
   <thead><tr><th>Dataset</th><th>T3Time</th><th>TimeCMA</th><th>Time-LLM</th><th>UniTime</th><th>TimesNet</th><th>DLinear</th><th>iTransformer</th><th>PatchTST</th><th>OFA</th></tr></thead>
   <tbody>
@@ -122,7 +122,7 @@ bibtex: |
 
 <h3>Few-shot forecasting</h3>
 <p>With only a tenth or a twentieth of the training data, T3Time beats the strongest baseline on all five datasets.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Few-shot forecasting results">
 <table>
   <thead><tr><th>Dataset</th><th>T3Time (10%)</th><th>Best baseline (10%)</th><th>T3Time (5%)</th><th>Best baseline (5%)</th></tr></thead>
   <tbody>
@@ -138,7 +138,7 @@ bibtex: |
 
 <h2>What matters</h2>
 <p class="kicker">Ablations · MSE</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="T3Time ablation results">
 <table>
   <thead><tr><th>Dataset</th><th>T3Time</th><th>w/o frequency</th><th>w/o multi-head CMA</th><th>w/o residual</th><th>w/o gating</th></tr></thead>
   <tbody>
