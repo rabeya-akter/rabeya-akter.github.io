@@ -1,7 +1,7 @@
 ---
 layout: publication
 permalink: /projects/t3time/
-order: 4
+order: 5
 title: "T3Time: Tri-Modal Time Series Forecasting via Adaptive Multi-Head Alignment and Residual Fusion"
 short_title: "T3Time"
 categories: research-completed

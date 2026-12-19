@@ -13,7 +13,6 @@ permalink: /publications/
       {% assign pubs = site.categories['research-completed'] | sort: 'order' %}
       {% for pub in pubs %}
         {% include pub-card.html pub=pub %}
-        {% if pub.short_title == 'CountOCC' %}{% include pub-card.html pub=site.data.ek_bangla %}{% endif %}
       {% endfor %}
     </div>
   </section>

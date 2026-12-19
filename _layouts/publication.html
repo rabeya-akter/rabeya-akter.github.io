@@ -26,6 +26,7 @@ layout: default
       {% if page.extended_abstract %}<a class="btn btn--lg" href="{{ page.extended_abstract }}" target="_blank" rel="noopener">Extended abstract</a>{% endif %}
       {% if page.code %}<a class="btn btn--lg" href="{{ page.code }}" target="_blank" rel="noopener">{% include icon.html name='code' %}Code</a>{% endif %}
       {% if page.bibtex %}<a class="btn btn--lg" href="#citation">{% include icon.html name='quote' %}BibTeX</a>{% endif %}
+      {% if page.coming_soon %}<span class="btn btn--lg btn--muted">{% include icon.html name='paper' %}{{ page.coming_soon }}</span>{% endif %}
     </div>
   </header>
 

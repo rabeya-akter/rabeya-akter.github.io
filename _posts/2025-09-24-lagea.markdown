@@ -1,7 +1,7 @@
 ---
 layout: publication
 permalink: /projects/lagea/
-order: 3
+order: 4
 title: "LAGEA: Language Guided Embodied Agents for Robotic Manipulation"
 short_title: "LAGEA"
 categories: research-completed

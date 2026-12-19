@@ -12,7 +12,7 @@ show_map: true
 
       <div class="hero__bio">
         <p>I am a Research Assistant at <a href="https://www.northsouth.edu/">North South University</a>. My research spans <strong>language model reasoning</strong>, <strong>reinforcement learning</strong>, and <strong>representation learning</strong>. I am interested in how models learn from experience and apply what they learn to unfamiliar problems.</p>
-        <p>I lead <a href="#ek-bangla">EK-Bangla</a> with <a href="https://s-shamil.github.io/">Md Salman Shamil</a> and <a href="https://sites.google.com/view/adnanarefeen/home">Dr. Md Adnan Arefeen</a> (North South University, Bangladesh) as my supervisors. I co-developed <a href="{{ site.baseurl }}/projects/opasd/">OPASD</a> with <a href="https://mmiakashs.github.io/">Dr. Md Mofijul Islam</a> (AWS GenAI, USA) and <a href="https://www.hbku.edu.qa/en/staff/tasnim-mohiuddin">Dr. Tasnim Mohiuddin</a> (QCRI, Qatar). I worked on amodal counting with <a href="https://scholar.google.com/citations?user=jGC1OfgAAAAJ&amp;hl=en">Dr. Md Mehedi Hasan</a> (University of Dhaka, Bangladesh) and on sign language translation with <a href="https://scholar.google.com/citations?user=Pe8C-SUAAAAJ&amp;hl=en">Dr. Shafin Rahman</a> (North South University, Bangladesh) and <a href="https://scholar.google.com/citations?user=j8XhiIEAAAAJ&amp;hl=en">Dr. Sejuti Rahman</a> (New Uzbekistan University, Uzbekistan). I earned my B.Sc. in Robotics and Mechatronics Engineering from the <a href="https://rme.du.ac.bd/">University of Dhaka</a>.</p>
+        <p>I lead <a href="{{ site.baseurl }}/projects/ek-bangla/">EK-Bangla</a> with <a href="https://s-shamil.github.io/">Md Salman Shamil</a> and <a href="https://sites.google.com/view/adnanarefeen/home">Dr. Md Adnan Arefeen</a> (North South University, Bangladesh) as my supervisors. I co-developed <a href="{{ site.baseurl }}/projects/opasd/">OPASD</a> with <a href="https://mmiakashs.github.io/">Dr. Md Mofijul Islam</a> (AWS GenAI, USA) and <a href="https://www.hbku.edu.qa/en/staff/tasnim-mohiuddin">Dr. Tasnim Mohiuddin</a> (QCRI, Qatar). I worked on amodal counting with <a href="https://scholar.google.com/citations?user=jGC1OfgAAAAJ&amp;hl=en">Dr. Md Mehedi Hasan</a> (University of Dhaka, Bangladesh) and on sign language translation with <a href="https://scholar.google.com/citations?user=Pe8C-SUAAAAJ&amp;hl=en">Dr. Shafin Rahman</a> (North South University, Bangladesh). I earned my B.Sc. in Robotics and Mechatronics Engineering from the <a href="https://rme.du.ac.bd/">University of Dhaka</a>.</p>
       </div>
 
       <ul class="contact-list">
@@ -54,7 +54,6 @@ show_map: true
       {% for pub in pubs %}
         {% unless pub.full_list_only %}
           {% include pub-card.html pub=pub %}
-          {% if pub.short_title == 'CountOCC' %}{% include pub-card.html pub=site.data.ek_bangla %}{% endif %}
         {% endunless %}
       {% endfor %}
     </div>

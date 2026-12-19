@@ -1,0 +1,20 @@
+---
+layout: publication
+permalink: /projects/ek-bangla/
+anchor: ek-bangla
+order: 3
+title: "EK-Bangla: When Hand-Object Interaction Meets Low-Resource Generation"
+short_title: "EK-Bangla"
+categories: research-completed
+venue_short: "Manuscript in preparation"
+authors: '<span class="me">Rabeya Akter</span>, Md Salman Shamil, A. K. M. Fazley Rabbi, Arpa Deb, Ridwain Islam, Md Adnan Arefeen'
+authors_full: '<span class="me">Rabeya Akter</span><sup>1</sup>, Md Salman Shamil<sup>1</sup>, A. K. M. Fazley Rabbi<sup>1</sup>, Arpa Deb<sup>1</sup>, Ridwain Islam<sup>1</sup>, Md Adnan Arefeen<sup>1</sup>'
+affiliations: '<sup>1</sup>North South University, Bangladesh'
+thumb: images/papers/ek-bangla/problem.webp
+image: images/papers/ek-bangla/problem.webp
+summary: "EK-Bangla studies how well multimodal models describe hand-object interactions in egocentric video when the target language is Bangla."
+teaser: images/papers/ek-bangla/problem.webp
+teaser_caption: "The same model describes the same video in Bangla (BN) and English (EN)."
+---
+
+<p>Describing a hand-object interaction means saying which hand did what to which object. EK-Bangla studies whether multimodal models can do this in Bangla as reliably as they do in English.</p>

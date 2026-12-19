@@ -1,8 +1,0 @@
-anchor: ek-bangla
-title: "EK-Bangla: When Hand-Object Interaction Meets Low-Resource Generation"
-short_title: "EK-Bangla"
-venue_short: "Manuscript in preparation"
-authors: '<span class="me">Rabeya Akter</span>, Md Salman Shamil, A. K. M. Fazley Rabbi, Arpa Deb, Ridwain Islam, Md Adnan Arefeen'
-thumb: images/papers/ek-bangla/thumb.webp
-summary: "EK-Bangla tests how well multimodal models understand hand-object interactions in egocentric video, with 9,600 human-verified Bangla captions and 2,000 multiple-choice questions."
-coming_soon: "Paper &amp; code coming soon"
